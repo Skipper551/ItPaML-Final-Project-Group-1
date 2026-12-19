@@ -1,0 +1,24 @@
+title;year;imdb_id;imdb_url;sequel_now;why_check;sequel_checked;note
+Race 3;2018;tt7431594;https://www.imdb.com/title/tt7431594/;yes;flagged by lookup (sequel_review=True);no;Reboot of the Race franchise
+The Predator;2018;tt3829266;https://www.imdb.com/title/tt3829266/;yes;flagged by lookup (sequel_review=True);yes;Sequel in the Predator franchise
+The Nun;2018;tt5814060;https://www.imdb.com/title/tt5814060/;no;flagged by lookup (sequel_review=True);yes;Spin-off and prequel of The Conjuring
+Charlie's Angels;2019;tt5033998;https://www.imdb.com/title/tt5033998/;yes;flagged by lookup (sequel_review=True);yes;Continuation of Charlie's Angels franchise
+Vikram;2022;tt9179430;https://www.imdb.com/title/tt9179430/;yes;flagged by lookup (sequel_review=True);yes;Continuation within the Lokesh Cinematic Universe
+Texas Chainsaw Massacre;2022;tt11755740;https://www.imdb.com/title/tt11755740/;yes;flagged by lookup (sequel_review=True);yes;Sequel to the original Texas Chainsaw Massacre
+The Platform 2;2024;tt27729779;https://www.imdb.com/title/tt27729779/;no;"flagged; almost certainly a sequel -> should be yes";yes;Prequel to The Platform
+Demon Slayer: Kimetsu No Yaiba Infinity Castle;2025;tt32820897;https://www.imdb.com/title/tt32820897/;yes;flagged by lookup (sequel_review=True);yes;Continuation of the Demon Slayer franchise
+Chainsaw Man - The Movie: Reze Arc;2025;tt30472557;https://www.imdb.com/title/tt30472557/;yes;flagged by lookup (sequel_review=True);no;First feature film following the TV series
+Kantara: A Legend - Chapter 1;2025;tt26439764;https://www.imdb.com/title/tt26439764/;no;flagged by lookup (sequel_review=True);yes;Prequel to Kantara
+Anaconda;2025;tt33244668;https://www.imdb.com/title/tt33244668/;no;flagged by lookup (sequel_review=True);no;Original comedy inspired by Anaconda
+The Cloverfield Paradox;2018;tt2548396;https://www.imdb.com/title/tt2548396/;no;flagged by lookup (sequel_review=True);yes;Spin-off within the Cloverfield franchise
+Insidious: The Last Key;2018;tt5726086;https://www.imdb.com/title/tt5726086/;no;"flagged; almost certainly a sequel -> should be yes";yes;Sequel to Chapter 3 and prequel to Insidious
+Men in Black: International;2019;tt2283336;https://www.imdb.com/title/tt2283336/;no;flagged by lookup (sequel_review=True);yes;Spin-off of Men in Black
+Annabelle Comes Home;2019;tt8350360;https://www.imdb.com/title/tt8350360/;yes;flagged by lookup (sequel_review=True);yes;Third installment of the Annabelle series
+Orphan: First Kill;2022;tt11851548;https://www.imdb.com/title/tt11851548/;no;flagged by lookup (sequel_review=True);yes;Prequel to Orphan
+Godzilla Minus One;2023;tt23289160;https://www.imdb.com/title/tt23289160/;no;flagged by lookup (sequel_review=True);no;Reboot of the Godzilla franchise
+Lust Stories 2;2023;tt27989067;https://www.imdb.com/title/tt27989067/;yes;flagged by lookup (sequel_review=True);yes;Anthology sequel to Lust Stories
+Alien: Romulus;2024;tt18412256;https://www.imdb.com/title/tt18412256/;yes;flagged by lookup (sequel_review=True);yes;Interquel between Alien and Aliens
+Thamma;2025;tt28102562;https://www.imdb.com/title/tt28102562/;no;flagged by lookup (sequel_review=True);no;Original standalone story within a shared universe
+The First Purge;2018;tt6133466;https://www.imdb.com/title/tt6133466/;no;looks like a missed prequel;yes;Prequel to The Purge
+Transformers One;2024;tt8864596;https://www.imdb.com/title/tt8864596/;no;looks like a missed prequel;no;Reboot with a separate continuity
+Furiosa: A Mad Max Saga;2024;tt12037194;https://www.imdb.com/title/tt12037194/;no;looks like a missed prequel;yes;Prequel to Mad Max: Fury Road
