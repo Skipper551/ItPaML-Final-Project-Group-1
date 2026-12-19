@@ -7,11 +7,15 @@ Website: TODO (Streamlit link, once deployed)
 
 ## Our question
 
-TODO (#4): do critics and ordinary viewers like the same films? What makes a film popular with the audience?
+Do critics and ordinary viewers like the same films? And what makes a film popular with the audience?
 
 ## Our hypothesis
 
-TODO (#4): what we expect to find, written before we collect or analyse any data.
+1. **Critics separate the audience's best and worst films.** The films audiences rated highest get much higher Metascores than the films audiences rated lowest: a difference of at least 20 points. (t-test, highest vs lowest group)
+2. **Critics and audiences broadly agree.** There is a clear positive correlation between the Metascore and the IMDb rating (r above 0.5). (correlation)
+3. **Sequels do worse with audiences.** Sequels get lower audience scores than original films. (t-test)
+4. **Genre matters.** Audience scores differ between genres: horror lowest, drama and biography highest. (ANOVA)
+5. **The critics' score predicts the audience score best.** In our model, it is a stronger predictor than length, genre or sequel status. (linear regression)
 
 ## Data
 
