@@ -4,6 +4,9 @@ load_data() reads the raw file data/films_all.csv (240 films, collected from IMD
 Metacritic via OMDb and Wikipedia) and returns one clean table. app.py and
 keras_part.ipynb both use it, so the website and the notebook see the same data.
 """
+import math
+import re
+
 import pandas as pd
 
 RAW_FILE = "data/films_all.csv"
@@ -30,6 +33,29 @@ def main_genre(genres):
         if genre in film_genres:
             return genre
     return "Other"                                   # e.g. documentaries, crime thrillers
+
+
+def parse_usd(text):
+    """A money text from Wikipedia -> a number of US dollars, or NaN if there is no dollar amount.
+
+    "$150 million" -> 150000000        "$325–400 million" -> 362500000 (a range: we take the middle)
+    "$880,000" -> 880000               "₩13.5 billion ($11.4 million)" -> 11400000 (the dollar figure in brackets)
+    "$683.7 million (gross) $552.3 million (net)" -> 683700000 (two figures: we take the first one)
+    "€3.5 million", "₹120 crore", empty -> NaN: no dollar amount. We do NOT convert other currencies
+    ourselves, because the right exchange rate depends on the year and on who made the film.
+    """
+    if not isinstance(text, str):                      # an empty cell is NaN (a float), not a text
+        return math.nan
+    text = text.replace("USD$", "$").replace("US$", "$")
+    # a "$" that is NOT part of another currency like "A$" (Australian dollar), then the number,
+    # optionally "–" and a second number (a range), optionally "million" or "billion"
+    match = re.search(r"(?<![A-Za-z])\$\s?(\d[\d,]*(?:\.\d+)?)(?:\s?[–−-]\s?\$?(\d[\d,]*(?:\.\d+)?))?\s*(million|billion)?", text)
+    if match is None:
+        return math.nan
+    low = float(match.group(1).replace(",", ""))                         # "1,300" -> 1300.0
+    high = float(match.group(2).replace(",", "")) if match.group(2) else low
+    multiplier = {"million": 1_000_000, "billion": 1_000_000_000, None: 1}[match.group(3)]
+    return (low + high) / 2 * multiplier
 
 
 def load_data():
@@ -65,23 +91,27 @@ def load_data():
     #    then "yes"/"no" -> 1/0, so a model can use it
     data["sequel"] = (data["sequel"] == "yes").astype(int)
 
-    # 8. one main genre per film (see GENRE_PRIORITY above)
+    # 8. budget and box office: text in many formats and currencies -> a number of US dollars.
+    #    A missing value stays missing (NaN): we keep the film, because we do not need the money
+    #    for our main question, and we do not invent a budget. Only the money chart skips these films.
+    data["budget_usd"] = data["budget"].apply(parse_usd)
+    data["box_office_usd"] = data["box_office"].apply(parse_usd)
+
+    # 9. one main genre per film (see GENRE_PRIORITY above)
     data["main_genre"] = data["genre"].apply(main_genre)
 
-    # 9. dummy variables for the main genre, so a model can use it (as pd.get_dummies in class).
-    #    One column per genre with 1 = the film has this main genre. "Action" (the most common)
-    #    gets no column: it is the reference genre, the other columns are compared with it.
+    # 10. dummy variables for the main genre, so a model can use it (as pd.get_dummies in class).
+    #     One column per genre with 1 = the film has this main genre. "Action" (the most common)
+    #     gets no column: it is the reference genre, the other columns are compared with it.
     for genre in GENRE_DUMMIES:
         data["genre_" + genre] = (data["main_genre"] == genre).astype(int)
 
-    # 10. readable names for the two groups of our selection rule
+    # 11. readable names for the two groups of our selection rule
     data["group"] = data["category"].map({"highest": "top-rated by audience",
                                           "lowest": "bottom-rated by audience"})
 
-    # 11. keep only the columns we use, in a readable order.
-    #     Budget and box office are left out: they are in many currencies
-    #     ($, €, ₹ crore, ₩...) and 57 films miss one of them, so we do not analyse them.
+    # 12. keep only the columns we use, in a readable order
     columns = ["title", "year", "group", "main_genre", "genre", "length_minutes", "sequel",
-               "audience_score", "critics_score", "disagreement", "imdb_votes"]
+               "audience_score", "critics_score", "disagreement", "imdb_votes", "budget_usd", "box_office_usd"]
     columns += ["genre_" + genre for genre in GENRE_DUMMIES]
     return data[columns].reset_index(drop=True)
