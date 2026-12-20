@@ -97,7 +97,7 @@ The Keras network lives in `keras_part.ipynb` and runs on your own computer (or 
 | Member | Work |
 |---|---|
 | Hubert | Question and hypothesis (README), data cleaning (`tools.py`), the website sections 1-5 (`app.py`), the Keras notebook code. Code drafted with Claude and reviewed line by line. |
-| Malcolm | Project management (repository, issues, review rules), code review (asked for the budget conversion), running the Keras notebook (`results/`), deploying the website, section 6 and the final README. |
+| Malcolm | Project management (repository, issues, review rules), code review (asked for the budget conversion), running the Keras notebook (`results/`), and deploying the website. |
 | Paweł | Film selection rule, the data collection script and the raw data (`data/films_all.csv`), the sequel check by hand (`data/sequel_check.csv`), the README data section. |
 
 **Use of AI:** ChatGPT (Paweł: collection script, sequel lookup) and Claude (Hubert: code drafts). Every member can explain every line; what the AI got wrong is in section 6 of the website.
