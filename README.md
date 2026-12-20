@@ -3,13 +3,15 @@
 Final project for Introduction to Python and Machine Learning, Kozminski University.
 Team: Hubert, Malcolm, Paweł.
 
-Website: TODO (Streamlit link, once deployed)
+Website: https://696967420.streamlit.app
 
 ## Our question
 
 Do critics and ordinary viewers like the same films? And what makes a film popular with the audience?
 
 ## Our hypothesis
+
+Written on 19 December 2026, after the data was collected and before the analysis on our website.
 
 1. **Critics separate the audience's best and worst films.** The films audiences rated highest get much higher Metascores than the films audiences rated lowest: a difference of at least 20 points. (t-test, highest vs lowest group)
 2. **Critics and audiences broadly agree.** There is a clear positive correlation between the Metascore and the IMDb rating (r above 0.5). (correlation)
@@ -59,18 +61,19 @@ Ties: the film with more IMDb votes comes first; remaining ties are broken by as
 ### How we collected it
 
 The data was collected automatically with a Python script developed by Paweł with ChatGPT assistance (collection date: 19 Dec 2026). This differs from the brief, which asks for manual collection. The raw result is
-\`data/films_all.csv\` (240 films), committed unchanged.
+`data/films_all.csv` (240 films), committed unchanged.
 
 **Sequel classification:** Paweł prepared a predefined lookup with ChatGPT assistance, mapping each film's unique IMDb ID to its sequel classification. The lookup also included a flag for potentially ambiguous cases.
 
 **Checked by hand:** The automatic lookup flagged 20 films as uncertain, and three additional potential prequels were identified for review. Paweł reviewed all 23 films using the following rule:
-- \`yes\` = sequel, prequel or spin-off of an existing film franchise.
-- \`no\` = original film, remake or reboot.
+- `yes` = sequel, prequel or spin-off of an existing film franchise.
+- `no` = original film, remake or reboot.
 
-The review resulted in 11 classification changes, while 12 classifications remained unchanged. The original values, reviewed classifications and explanatory notes are recorded in \`data/sequel_check.csv\`.
+The review resulted in 11 classification changes, while 12 classifications remained unchanged. The original values, reviewed classifications and explanatory notes are recorded in `data/sequel_check.csv`.
 
-**Missing data:** all 240 films stay in the raw file. Cleaning happens in `load_data()` in `tools.py`, which removes films without a Metascore
-(38 films). That leaves 202 films for the analysis.
+**Missing data:** all 240 films stay in the raw file. Cleaning happens in `load_data()` in `tools.py`:
+- films without a Metascore are removed (38 films, mostly Indian films that Metacritic does not review), which leaves 202 films for the analysis;
+- budget and box office are turned into US dollars ("$150 million" → 150000000, a range → its middle, the dollar figure in brackets if there is one). Other currencies without a dollar figure become missing: we do not guess exchange rates. 34 of the 202 films have no budget in dollars; they stay in the data and are only left out of the budget chart.
 
 ### Limitations of the selection
 
@@ -93,6 +96,8 @@ The Keras network lives in `keras_part.ipynb` and runs on your own computer (or 
 
 | Member | Work |
 |---|---|
-| Hubert | |
-| Malcolm | |
-| Paweł | |
+| Hubert | Question and hypothesis (README), data cleaning (`tools.py`), the website sections 1-5 (`app.py`), the Keras notebook code. Code drafted with Claude and reviewed line by line. |
+| Malcolm | Project management (repository, issues, review rules), code review (asked for the budget conversion), running the Keras notebook (`results/`), and deploying the website. |
+| Paweł | Film selection rule, the data collection script and the raw data (`data/films_all.csv`), the sequel check by hand (`data/sequel_check.csv`), the README data section. |
+
+**Use of AI:** ChatGPT (Paweł: collection script, sequel lookup) and Claude (Hubert: code drafts). Every member can explain every line; what the AI got wrong is in section 6 of the website.
