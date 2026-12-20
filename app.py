@@ -247,7 +247,15 @@ if results_file.exists():
     col2.metric(f"{keras_results['sklearn_model']}: {metric}", f"{keras_results['sklearn_score']:.2f}")
     st.caption(f"Network: {keras_results['network']} · {keras_results['epochs']} epochs · trained in keras_part.ipynb")
     st.image("results/keras_learning_curve.png")
-    st.markdown("TODO: did the network beat the linear regression? Is it overfitting (look at the validation line)?")
+    beat = keras_results["keras_score"] < keras_results["sklearn_score"]
+    st.markdown(f"""
+**Did the network beat the linear regression?** {"Yes" if beat else "No"}: its average error is
+{keras_results['keras_score']:.1f} points, the linear regression's {keras_results['sklearn_score']:.1f}.
+With only about 150 films to learn from, a network has too little data - a straight line is enough here.
+**Is it overfitting?** Only a little: the validation loss stops falling after about 40 epochs and creeps up slightly
+in the last ~80 epochs, while the training loss keeps going down - fewer epochs (about 50) would be enough.
+It is even *below* the training loss, because Dropout switches neurons off only while training.
+""")
 else:
     st.warning("No Keras results yet: run keras_part.ipynb - it saves results/keras_results.json and the learning curve.")
 
@@ -281,10 +289,23 @@ st.caption(f"'Disagree' = the predicted audience score is more than {THRESHOLD} 
 
 # ---------------------------------------------------------------- 6. is our result real? (1.5 min)
 st.header("6️⃣ Is our result real?")
-st.markdown("""
-- **Limitations of our data:** TODO
-- **Limitations of our model:** TODO
-- **What surprised us:** TODO
-- **What the AI got wrong (and how we noticed):** TODO
-- **With more time we would:** TODO
+st.markdown(f"""
+- **Limitations of our data:** we chose the films BY their audience score (the 20 best and 20 worst per year), so we have
+  two groups and no films between 61 and 71. This makes the overall correlation look strong ({r_all:.2f}), while inside
+  each group it is weak ({r_top:.2f} and {r_bottom:.2f}). Only popular films are included (50,000+ votes),
+  and the films without a Metascore (mostly Indian) were removed. The data was collected by a script, not by hand as the brief asks.
+- **Limitations of our model:** only {len(data)} films: {len(data) - len(y_test)} to learn from and {len(y_test)} to test.
+  It is a straight line fitted to two separate groups; predictions in the empty middle (61-71) are guesses. IMDb × 10 and the Metascore are
+  both 0-100, but they are not measured the same way (viewers rarely give 1 or 10).
+- **What surprised us:** how much the correlation drops inside each group; that Animation, not Drama, has the highest
+  audience scores; that a big budget does not mean a high audience score; and that checking 23 sequels by hand
+  changed our t-test result.
+- **What the AI got wrong (and how we noticed):** the sequel lookup made with ChatGPT missed prequels and spin-offs
+  (e.g. *The First Purge*, *Furiosa*) - we noticed when we checked the flagged films by hand. Claude first suggested
+  taking the first genre listed as the main genre - but IMDb lists genres alphabetically, so almost every film became
+  "Action"; we saw it when we counted the genres. Claude also first left budget out instead of converting it -
+  Malcolm noticed in the code review that the brief asks for "$150 million" → 150000000.
+- **With more time we would:** collect a random sample of films (not only the best and worst) to test the agreement
+  properly; collect the data by hand; convert other currencies with the exchange rate of the right year;
+  add a second critics' source (Rotten Tomatoes).
 """)
