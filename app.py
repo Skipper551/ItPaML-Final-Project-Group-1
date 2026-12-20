@@ -82,7 +82,11 @@ st.markdown(f"""
    We gave each film one main genre with a priority list: {", ".join(GENRE_PRIORITY)}, else "Other".
 4. **Sequels:** the automatic sequel lookup missed prequels and spin-offs. Paweł checked 23 doubtful films by hand
    (data/sequel_check.csv) and load_data() uses his answers: 11 of the 23 changed.
-5. **Budget and box office:** in many currencies ($, €, ₹ crore, ₩...) and often missing → we did not use them.
+5. **Budget and box office:** text in many formats - "$150 million", "$325–400 million", "₩13.5 billion ($11.4 million)",
+   "₹120 crore". We turn it into a number of US dollars ("$150 million" → 150000000, a range → its middle, the dollar figure
+   in brackets if there is one). Other currencies without a dollar figure become **missing**: we do not guess exchange rates.
+   **Missing budgets:** {data["budget_usd"].isna().sum()} of {len(data)} films have no budget in dollars
+   ({raw["budget"].isna().sum()} films in the raw file have no budget at all). We keep these films - we just leave them out of the money chart.
 """)
 st.markdown("Some raw values, as collected:")
 examples = ["Ratsasan", "K.G.F: Chapter 1", "Parasite", "Jurassic World: Dominion"]
@@ -144,6 +148,19 @@ ax.set_ylabel("audience score (IMDb × 10)")
 ax.set_title("Audience score vs length")
 ax.legend()
 st.pyplot(fig)
+
+# chart 5: audience score vs budget (only the films with a budget in dollars)
+with_budget = data.dropna(subset=["budget_usd"])
+fig, ax = plt.subplots(figsize=(8, 4))
+for group, part in with_budget.groupby("group"):
+    ax.scatter(part["budget_usd"] / 1_000_000, part[TARGET], s=40, alpha=0.7, color=COLORS[group], label=group)
+ax.set_xscale("log")                         # budgets go from $0.25 million to almost $700 million: a log scale shows them all
+ax.set_xlabel("budget (million US dollars, log scale)")
+ax.set_ylabel("audience score (IMDb × 10)")
+ax.set_title(f"Audience score vs budget ({len(with_budget)} films with a budget in dollars)")
+ax.legend()
+st.pyplot(fig)
+st.caption("A big budget does not buy a high audience score: the expensive films are in both groups.")
 
 st.subheader("Statistical tests")
 
@@ -211,6 +228,7 @@ sequel yes/no and the main genre. 75% of the films for training, 25% ({len(y_tes
 **What the error means:** on average the prediction is **{model_mae:.1f} points** off on the 0-100 scale,
 about **{model_mae / 10:.1f} points** on IMDb's 0-10 scale. The baseline is **{baseline_mae:.1f}** points off.
 Not used on purpose: the group (top/bottom-rated) - it was made from the audience score, so it would be cheating.
+Not used: the budget - {data["budget_usd"].isna().sum()} films have no budget in dollars, so the model would lose them.
 """)
 
 st.markdown("**Which features matter?** The coefficients: how many points the predicted audience score changes")
